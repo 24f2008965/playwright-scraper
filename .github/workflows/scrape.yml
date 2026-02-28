@@ -1,0 +1,27 @@
+name: Scrape Table Sums
+
+on:
+  push:                      # Run every time you push code
+  workflow_dispatch:         # Also lets you run it manually
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest   # Use a fresh Linux machine in the cloud
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 24f2008965@ds.study.iitm.ac.in - Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium --with-deps
+
+      - name: Run Playwright scraper
+        run: node scrape.js
